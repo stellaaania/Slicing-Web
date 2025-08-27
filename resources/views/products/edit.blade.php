@@ -1,0 +1,39 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <h1 class="mb-3">Edit Produk</h1>
+
+    <form action="{{ route('products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
+        <div class="mb-3">
+            <label class="form-label">Nama Produk</label>
+            <input type="text" name="name" class="form-control" value="{{ $product->name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Deskripsi</label>
+            <textarea name="description" class="form-control">{{ $product->description }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Harga</label>
+            <input type="number" name="price" class="form-control" value="{{ $product->price }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Stok</label>
+            <input type="number" name="stock" class="form-control" value="{{ $product->stock }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Gambar Produk</label>
+            <input type="file" name="image" class="form-control" accept="image/*">
+            @if($product->image)
+                <div class="mt-2">
+                    <img src="{{ asset('storage/'.$product->image) }}" class="img-thumbnail" width="200">
+                </div>
+            @endif
+        </div>
+        <button type="submit" class="btn btn-success">Update</button>
+        <a href="{{ route('products.index') }}" class="btn btn-secondary">Batal</a>
+    </form>
+</div>
+@endsection
